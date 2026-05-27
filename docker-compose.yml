@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  postgres-db:
+    image: postgres:16
+    container_name: postgres-iot
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: database
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+# Isso diz ao Docker para gerenciar a pasta sozinho, evitando erros de permissão
+volumes:
+  postgres_data:
